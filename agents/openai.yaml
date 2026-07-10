@@ -1,0 +1,7 @@
+interface:
+  display_name: "Tailor Resume"
+  short_description: "确认语言、求职地区与输出格式后，定制中英文一页ATS简历"
+  default_prompt: "Use $tailor-resume to confirm my resume language, target market, output format, source profile, and target JD before tailoring a truthful one-page resume."
+
+policy:
+  allow_implicit_invocation: true
