@@ -1,0 +1,16 @@
+# Local candidate data
+references/candidate-profile.local.md
+assets/profile-photo.*
+assets/*portrait*
+
+# Generated resumes and document build output
+outputs/
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.xdv
+
+# Operating system metadata
+.DS_Store

@@ -11,14 +11,14 @@ Use these defaults unless the user provides different files:
 
 ```text
 MASTER_RESUME: ask for the latest master resume during first use or when the saved profile may be stale
-CANDIDATE_PROFILE: references/candidate-profile.md
+CANDIDATE_PROFILE: prefer references/candidate-profile.local.md; fall back to references/candidate-profile.md as the blank schema
 ROLE_PROFILES: references/role-profiles.md
 PDF_TEMPLATE: assets/resume-template.tex
 OUTPUT_DIR: outputs
 LATEX_BUILD_COMMAND: latexmk -xelatex -interaction=nonstopmode -halt-on-error
 ```
 
-Treat `references/candidate-profile.md` as a blank schema until populated from user-supplied information. Never assume bundled identity, contact, education, employer, project, publication, authorization, or photo data.
+Treat `references/candidate-profile.md` as a public blank schema. Store user-supplied information in the Git-ignored `references/candidate-profile.local.md` when persistent local data is needed. Never assume bundled identity, contact, education, employer, project, publication, authorization, or photo data.
 
 ## Intake and First Use
 
@@ -43,7 +43,7 @@ Do not start final artifact generation until language, market, format, and sourc
 ## Workflow
 
 1. Complete the intake gate. Determine whether this is first-use onboarding, a profile update, JD tailoring, resume review, draft generation, or file export, and perform only the requested mode.
-2. Read the master resume when supplied and `references/candidate-profile.md`. Extract only verifiable facts: education, internships, projects, skills, languages, awards, publications, contact details, names, market-specific phone/city, photo path, and work authorization notes.
+2. Read the master resume when supplied. Prefer `references/candidate-profile.local.md` when it exists; otherwise read the blank schema in `references/candidate-profile.md`. Extract only verifiable facts: education, internships, projects, skills, languages, awards, publications, contact details, names, market-specific phone/city, photo path, and work authorization notes.
 3. Analyze the JD or confirmed role direction. Identify the target title, role family, required and preferred skills, graduate eligibility, domain keywords, and truthful supporting evidence.
 4. Read `references/role-profiles.md` and select the closest positioning. Combine profiles only when the target is clearly hybrid.
 5. Tailor and order the evidence. Move the most relevant education, experience, and projects upward; use JD language only where it truthfully matches the candidate's background.
@@ -154,5 +154,5 @@ When the user mainly requests final files, keep the chat response concise and fo
 
 ## References
 
-- Read `references/candidate-profile.md` before onboarding updates or tailoring.
+- Prefer `references/candidate-profile.local.md` for private candidate data; use `references/candidate-profile.md` only as the public schema.
 - Read `references/role-profiles.md` after classifying the JD or role direction.
