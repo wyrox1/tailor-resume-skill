@@ -32,6 +32,6 @@ description: 按职位描述或目标方向定制、审阅中英文简历和 CV�
 - 中文采用 [中文模板](assets/resume-zh.tex)。内地岗位适合使用照片且用户提供本次照片时，在工作副本中启用 `\portraittrue`，将 `\photoFile` 指向本次照片，并检查右上角预留空间。其余情况使用 `\portraitfalse`。
 - 英文采用 [英文模板](assets/resume-template.tex)。英文与香港 ATS 版本默认黑色无照片。按当地招聘要求处理联系方式和工作许可。
 - 按用户指定的格式交付。文本或 Markdown 直接给出草稿。Word 使用可编辑的原生标题、段落、列表和链接。需要两种语言或多种格式时，复核各版本的姓名、职称、日期、指标和链接。
-- 请求 PDF 或 LaTeX 时，在独立工作目录中复制模板，替换所有占位内容、链接和元数据，转义用户文本中的 LaTeX 特殊字符。用 `latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex` 编译。交付 .tex 和 .pdf，若含照片则一并交付相对路径资源。按岗位和语言命名，保存到当前工作区的 outputs/。
+- 请求 PDF 或 LaTeX 时，在独立工作目录中复制模板，替换所有占位内容、链接和元数据，转义用户文本中的 LaTeX 特殊字符。从 Skill 根目录运行 `python3 scripts/build.py /path/to/main.tex --preview`，Windows 使用 `python`。两页简历加 `--pages 2`。首次使用或排查缺包时运行 [环境检查](scripts/check-deps.py)，按 [安装说明](README.md) 配置依赖。交付 .tex 和 .pdf，若含照片则一并交付相对路径资源。按岗位和语言命名，保存到当前工作区的 outputs/。
 - 检查日志、页数、可提取文字、阅读顺序和链接。渲染 Word 和 PDF，核对断行、对齐、缺字、照片及留白。先精简重复内容，再调间距和页边距。工具缺失时交付可用的稿件并说明未完成的检查。
 - 按需返回匹配点、缺口、面试准备和成稿。只要文件时简明交付，列出仍需确认的关键事实。未确认信息与投递正文分开。
