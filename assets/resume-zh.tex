@@ -24,11 +24,15 @@
   \IfFontExistsTF{SimSun}{
     \setCJKmainfont[AutoFakeBold=2.6]{SimSun}
   }{
-    \setCJKmainfont[AutoFakeBold=2.6]{FandolSong}[
-      Extension=.otf,
-      UprightFont=*-Regular,
-      BoldFont=*-Bold
-    ]
+    \IfFontExistsTF{Noto Serif CJK SC}{
+      \setCJKmainfont{Noto Serif CJK SC}
+    }{
+      \IfFileExists{NotoSerifCJKsc-Regular.otf}{
+        \setCJKmainfont[BoldFont=NotoSerifCJKsc-Bold.otf]{NotoSerifCJKsc-Regular.otf}
+      }{
+        \setCJKmainfont[BoldFont=FandolSong-Bold.otf]{FandolSong-Regular.otf}
+      }
+    }
   }
 }
 
