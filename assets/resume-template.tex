@@ -1,4 +1,4 @@
-\documentclass[10pt,letterpaper]{article}
+\documentclass[10pt,a4paper]{article}
 
 \usepackage[
   top=0.58in,
@@ -70,20 +70,6 @@
   #2 \textbar{} #3 \textbar{} #4\par\vspace{\resumeHeaderAfter}
 }
 
-\newcommand{\resumeHeaderWithPhoto}[5]{
-  \begin{minipage}[t]{0.78\textwidth}
-    {\LARGE \textbf{#1}}\\[\resumeNameContactGap]
-    #2 \textbar{} #3 \textbar{} #4
-  \end{minipage}
-  \hfill
-  \begin{minipage}[t]{0.16\textwidth}
-    \vspace{-20pt}
-    \raggedleft
-    \includegraphics[width=0.9in,height=1.12in,keepaspectratio]{#5}
-  \end{minipage}
-  \par\vspace{\resumeHeaderAfter}
-}
-
 \newcommand{\entry}[4]{
   \textbf{#1} \hfill #2\\[-1pt]
   {\normalfont #3} \hfill {\normalfont #4}
@@ -92,25 +78,24 @@
 \begin{document}
 \resumeBodySize
 
-% For Chinese resumes, prefer:
-% \resumeHeaderWithPhoto{CHINESE_NAME}{MARKET_PHONE}{EMAIL}{LOCATION}{USER_PROVIDED_PHOTO_PATH}
-% Chinese resumes may optionally use business-blue section titles:
-% \resumeUseBusinessBlueSections
-% For English or Hong Kong ATS resumes, prefer:
-% \resumeHeader{ENGLISH_NAME_OR_NAME_WITH_NOL}{PHONE}{EMAIL}{LOCATION}
-% English resumes should keep the default black section titles.
-\resumeHeader{CANDIDATE NAME}{PHONE}{EMAIL}{LOCATION}
+% English layout sample. Replace all content below, including contact fields.
+\resumeHeader{Candidate Name}{Phone}{Email}{City}
 
 \section*{Education}
-EDUCATION TEXT
+\entry{University}{Dates}{Degree and official programme name}{City}\par
 
 \section*{Experience}
-EXPERIENCE TEXT
+\entry{Employer}{Dates}{Role}{City}\par
+\begin{itemize}
+\item Describe a personal contribution and a verifiable result.
+\end{itemize}
 
 \section*{Projects}
-PROJECTS TEXT WITH PROJECT LINKS
+\textbf{Project name}\hfill Project type or link\par
+\begin{itemize}
+\item Describe the workflow, personal contribution and verification.
+\end{itemize}
 
 \section*{Skills and Languages}
-SKILLS AND LANGUAGES TEXT
-
+Applied skills and languages
 \end{document}

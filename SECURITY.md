@@ -19,7 +19,7 @@
 
 ### 候选人数据安全
 
-- 将个人资料保存在 `references/candidate-profile.local.md`；该文件已被 Git 忽略。
+- 将个人资料保存在仓库外的私人笔记或简历文件中。
 - 不要提交真实姓名、电话、邮箱、住址、工作授权、证件照、旧简历或生成结果。
 - 不要把访问令牌、API Key、公司内部信息或受保密协议约束的内容写入 profile、JD 或项目描述。
 - 若个人信息或凭据被误提交，请立即撤销相关凭据，并在公开前从 Git 历史中清除数据。
@@ -43,7 +43,7 @@ Include:
 
 ### Candidate Data Safety
 
-- Store personal data in `references/candidate-profile.local.md`; Git ignores this file.
+- Keep candidate data in private notes or resume files outside this repository.
 - Never commit real names, phone numbers, email addresses, home addresses, work authorization, portraits, source resumes, or generated outputs.
 - Never place access tokens, API keys, internal company information, or NDA-protected content in a profile, JD, or project description.
 - If personal data or credentials are committed accidentally, revoke affected credentials immediately and remove the data from Git history before public disclosure.

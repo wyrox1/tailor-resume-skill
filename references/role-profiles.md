@@ -1,6 +1,6 @@
 # Role Profiles
 
-Use the closest profile after analyzing the JD. Combine profiles only when the role is clearly hybrid. Select evidence from the candidate profile rather than assuming any employer, degree, tool, or project.
+Use the closest profile after analyzing the JD. Combine profiles only when the role is clearly hybrid. Use the applicant’s supplied sources to verify each employer, degree, tool, and project.
 
 ## FinTech Business Analyst / IT Business Analyst
 
@@ -14,7 +14,7 @@ requirements analysis, workflow mapping, user requirements, documentation, UAT s
 
 Prioritize confirmed evidence of requirements gathering, process mapping, system or API work, testing, reporting, and cross-team delivery. Do not overclaim roadmap ownership, independent UAT leadership, or deep financial-domain expertise.
 
-## Backend / Platform / Software Engineering
+## Java / Backend / Platform / Software Engineering
 
 Best angle: system design, backend development, APIs, databases, scalability, testing, deployment, and measurable reliability or performance improvements.
 
@@ -98,7 +98,7 @@ process analysis, quality improvement, defect analysis, rework reduction, yield,
 
 Prioritize process stages, issue closure, analysis methods, stakeholder scope, cycle-time, defect, rework, or yield outcomes. Do not claim final quality ownership or unverified production improvements.
 
-## Game / XR / Interactive Software / EdTech
+## Unity / Game / XR / Interactive Software / EdTech
 
 Best angle: interaction design, implementation, team coordination, prototyping, testing, content delivery, and user experience.
 
@@ -109,3 +109,15 @@ game development, XR, VR, interaction design, UI/UX, scripting, prototyping, dev
 ```
 
 Prioritize implemented interactions, role ownership, prototype outputs, device or user testing, and iteration efficiency. Do not claim shipped commercial products, professional art expertise, or user metrics without evidence.
+
+## AI Applications / Agents
+
+Look for retrieval, tool use, evaluation, failure handling, and integration work. Distinguish building an application from training a model. Use the evaluation set and metric definition to qualify claims about answer quality or cost.
+
+## Data Product / Business Analytics
+
+Connect a user decision to an analysis, data definition, quality check, dashboard, or workflow change. Use adoption or conversion metrics only when the applicant has a defined population, time window, and comparison.
+
+## ICT / Pre-sales / Sales Support
+
+Prioritize discovery, solution design, demonstrations, handoffs, issue resolution, and follow-up. Distinguish technical contribution from commercial ownership. Use documented turnaround time or service coverage when they reflect the applicant’s work.

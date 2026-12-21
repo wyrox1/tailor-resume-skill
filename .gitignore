@@ -1,5 +1,14 @@
 # Local candidate data
-references/candidate-profile.local.md
+references/candidate-profile*.md
+*.local.md
+*.pdf
+*.docx
+*.doc
+*.zip
+*.jpg
+*.jpeg
+*.png
+*.heic
 assets/profile-photo.*
 assets/*portrait*
 
