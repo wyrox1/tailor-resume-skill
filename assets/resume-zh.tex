@@ -1,0 +1,85 @@
+\documentclass[11pt,a4paper]{article}
+% 在此文件所在目录运行 latexmk -xelatex -interaction=nonstopmode -halt-on-error resume-zh.tex
+% 将示例内容替换为本次简历资料。仅在工作目录中加入本次提供的照片。
+\usepackage[top=14mm,bottom=14mm,left=16mm,right=16mm]{geometry}
+\usepackage{fix-cm,graphicx,xcolor,fontspec,xeCJK,enumitem}
+\usepackage[unicode,hidelinks]{hyperref}
+\definecolor{navy}{HTML}{194968}
+\definecolor{ruleblue}{HTML}{A5BCCB}
+\IfFontExistsTF{Times New Roman}{
+  \setmainfont{Times New Roman}
+}{
+  \setmainfont{texgyretermes}[
+    Extension=.otf,
+    UprightFont=*-regular,
+    BoldFont=*-bold,
+    ItalicFont=*-italic,
+    BoldItalicFont=*-bolditalic
+  ]
+}
+
+\IfFontExistsTF{Songti SC}{
+  \setCJKmainfont[AutoFakeBold=2.6]{Songti SC}
+}{
+  \IfFontExistsTF{SimSun}{
+    \setCJKmainfont[AutoFakeBold=2.6]{SimSun}
+  }{
+    \setCJKmainfont[AutoFakeBold=2.6]{FandolSong}[
+      Extension=.otf,
+      UprightFont=*-Regular,
+      BoldFont=*-Bold
+    ]
+  }
+}
+
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\newif\ifportrait
+\portraitfalse % 本次简历使用照片时，改成 \portraittrue 并指定图片路径。
+\newcommand{\photoFile}{portrait.jpg}
+\newcommand{\bodySize}{\fontsize{11pt}{17.6pt}\selectfont}
+\setlist[itemize]{leftmargin=1.28em,labelsep=.55em,label=\raisebox{.17ex}{\scriptsize\textbullet},topsep=2.5pt,itemsep=3.7pt,parsep=0pt,partopsep=0pt}
+\newcommand{\heading}[5]{%
+  \hypersetup{pdfauthor={#1},pdftitle={#1 - #2}}%
+  \begin{minipage}[c]{\ifportrait\dimexpr\linewidth-27mm\relax\else\linewidth\fi}
+    {\bfseries\fontsize{25pt}{31pt}\selectfont #1\par}
+    \vspace{5pt}{\fontsize{13pt}{17pt}\selectfont #2\par}
+    \vspace{5pt}#3\enspace\textbar\enspace\href{mailto:#4}{#4}\enspace\textbar\enspace #5
+  \end{minipage}%
+  \ifportrait\hfill\begin{minipage}[c]{21mm}\raggedleft
+    \includegraphics[width=21mm,height=28mm,keepaspectratio]{\photoFile}
+  \end{minipage}\fi\par}
+\newcommand{\blocktitle}[1]{%
+  \par\addvspace{13pt}\noindent
+  {\bfseries\fontsize{14pt}{18pt}\selectfont\color{navy}#1}%
+  \hspace{.85em}{\color{ruleblue}\leaders\hrule height 3.7pt depth -3.2pt\hfill\kern0pt}\par\nobreak\vspace{5pt}}
+\newcommand{\entry}[3]{%
+  \par\addvspace{7pt}{\bfseries\fontsize{11.6pt}{16pt}\selectfont#1}%
+  \hspace{.8em}\textbar\hspace{.8em}#2\hfill\mbox{#3}\par}
+\newcommand{\detail}[2]{\par\makebox[6em][l]{\bfseries#1}#2\par}
+\begin{document}
+\bodySize
+% 替换所有占位内容，删除无关条目。
+\heading{姓名}{求职意向：目标岗位}{联系电话}{name@example.com}{目标城市}
+\blocktitle{教育背景}
+\entry{学校名称}{专业与学位}{起止时间}
+相关课程与专业训练\par
+\blocktitle{工作与实习经历}
+\entry{单位名称}{岗位名称}{起止时间}
+\begin{itemize}
+\item 说明个人承担的任务、采用的方法和可以核对的结果。
+\item 补充工作范围、质量变化或交付验证方式。
+\end{itemize}
+\blocktitle{项目经历}
+\entry{项目名称}{项目角色}{项目时间}
+\begin{itemize}
+\item 说明项目目标、个人贡献和关键决策。
+\item 写明结果及其衡量方式，按需附项目链接。
+\end{itemize}
+\blocktitle{技能与语言}
+\detail{专业技能}{与目标岗位相关的技能及应用场景}
+\detail{语言能力}{语言、熟练程度及已确认的成绩}
+\end{document}

@@ -1,158 +1,37 @@
 ---
 name: tailor-resume
-description: Tailor a truthful ATS-friendly resume for a specific job description using the user's master resume, candidate profile, graduate background, and role-specific positioning. Use when the user asks to onboard or update resume source information, customize, rewrite, optimize, review, or generate a resume/CV in Chinese or English, including editable Word/DOCX, PDF/LaTeX, both formats, or a text draft, for FinTech, business analyst, banking technology, IT support, network, data analyst, client-facing finance, KYC/onboarding, graduate trainee, ICT, sales assistant, EdTech, game/software, AI innovation, manufacturing/process, or similar JD-based applications.
+description: 按职位描述或目标方向定制、审阅中英文简历和 CV，核对个人经历、选择岗位证据，按需生成 Word、LaTeX、PDF 或文本稿。Use for JD-based resume tailoring, bilingual resume review, editable DOCX, PDF and layout checks.
 ---
 
 # Tailor Resume
 
-## Configuration
+## 先确认本次任务
 
-Use these defaults unless the user provides different files:
+- 审阅现有简历时，先看用户指定的版本，指出原句、影响和具体改法。审阅模板时检查源码及可用成稿，必要时编译样张。仅审阅时保留原件。
+- 定制时采用用户提供的简历、当次补充信息或指定的外部资料。沿用已明确的语言、求职地区、输出格式和职位要求。按需一次询问缺少的关键信息。有目标方向就可起草，缺 JD 时按通用岗位处理。
+- 用户指定 Obsidian 时，使用 Obsidian CLI 读取指定笔记，例如 `obsidian vault="Vault" read path="Profile.md"`。沿用用户已指定的库和笔记，来源有歧义时核对路径。仅使用该候选人授权的资料。把私有档案、照片和生成文件放在 Skill 目录之外，仅在用户明确要求时更新外部资料。
+- 为其他人写简历时仅用对方材料，清除模板样例及其元数据、联系方式、照片和链接。
 
-```text
-MASTER_RESUME: ask for the latest master resume during first use or when the saved profile may be stale
-CANDIDATE_PROFILE: prefer references/candidate-profile.local.md; fall back to references/candidate-profile.md as the blank schema
-ROLE_PROFILES: references/role-profiles.md
-PDF_TEMPLATE: assets/resume-template.tex
-OUTPUT_DIR: outputs
-LATEX_BUILD_COMMAND: latexmk -xelatex -interaction=nonstopmode -halt-on-error
-```
+## 事实核对
 
-Treat `references/candidate-profile.md` as a public blank schema. Store user-supplied information in the Git-ignored `references/candidate-profile.local.md` when persistent local data is needed. Never assume bundled identity, contact, education, employer, project, publication, authorization, or photo data.
+1. 以本次用户明确更正及对应证明为准，再参考用户指定的主简历和个人档案。旧生成稿、岗位关键词、模板样例都不能单独证明新事实。按资料中的“待核对”或“待核实”标记处理存疑内容。遇到实质冲突，先完成不受影响的内容，集中核对必要字段。
+2. 对照当前日期复核预计毕业、在职状态、工作许可和论文状态。预计日期已过不能推断已获学位。区分学位证专业、认证专业、网申分类和求职方向，按相应场景选用。
+3. 撰写或改写中英文经历与项目时，读取并执行[量化规则及示例](references/quantification.md)。默认每条实习和项目要点都量化成果，每个核心项目至少体现两项结果指标或前后变化。优先使用实测值，缺少确数时可依据实际工作给出能解释的保守估算或范围，标明“约”“预计”等，并在面试风险中说明依据与不确定性。
+4. 保留个人贡献边界，区分主导、实现、配合和接触。普通测试不升级成 UAT，原型不写成生产服务，量化研究不写成实盘、收益或专业投研。技能强度以档案和实际工作为限。
 
-## Intake and First Use
+## 按岗位选材
 
-Resolve the following before drafting or exporting a final resume:
+- 提取岗位的关键任务和硬性门槛，按需查 [岗位指引](references/role-profiles.md)。逐项区分直接经历、可迁移经历和缺口。匹配不到预设类别时直接按 JD 选证据，不硬套相邻岗位。
+- 每个版本只突出一个主方向。最相关的实习或项目应在前半页出现。板块内通常按时间倒序，同样相关时优先近期证据。课程、奖项、论文、GPA 和个人总结仅在有助于岗位或用户要求时保留。
+- 每条写清自己对什么对象做了什么，有什么产出或如何验证。同一经历的第二条要增加不同信息。删除重复评价、工具堆叠和“积累经验”式结尾。通常每段 1–3 条，复杂项目按需展开。
+- 作品集和代码链接随对应项目展示。技能与语言放在下方，优先保留正文能证明的技能。求职意向与实际任职分开。
 
-1. Resume language: Chinese, English, or separate Chinese and English versions.
-2. Target market or location: Mainland China, Hong Kong, or another specified market. Treat language and target market as separate choices.
-3. Output format: editable Word (`.docx`), PDF, Word and PDF, or text/Markdown draft.
-4. Source information: use a populated saved candidate profile, upload the latest old resume, or provide profile updates.
-5. Target: job description, or at minimum the role direction and company when no JD is available.
+## 版式与交付
 
-Infer any item already stated by the user and ask only for missing items. Ask the remaining questions together in one concise message instead of creating a multi-turn questionnaire. Do not repeat questions the user has already answered.
-
-On first use, or when no usable candidate profile exists, ask the user to upload an old resume or provide a personal profile before generating a final resume. Accept structured profile information when no old resume is available. When a populated saved profile exists, ask whether to use it or apply updates; do not require the user to upload the same resume again.
-
-Use this first-use prompt, translated when appropriate:
-
-> 开始前请确认：1）中文、英文还是中英各一份；2）求职地区；3）Word、PDF、Word + PDF，还是仅文本草稿；4）使用已保存的个人 profile，还是上传最新版旧简历/补充资料。请同时提供目标 JD；若暂无 JD，可提供岗位方向和公司名称。
-
-Do not start final artifact generation until language, market, format, and source information are resolved. If the user explicitly requests an exploratory draft without a JD, use the confirmed role direction and label the positioning as a general role-family version.
-
-## Workflow
-
-1. Complete the intake gate. Determine whether this is first-use onboarding, a profile update, JD tailoring, resume review, draft generation, or file export, and perform only the requested mode.
-2. Read the master resume when supplied. Prefer `references/candidate-profile.local.md` when it exists; otherwise read the blank schema in `references/candidate-profile.md`. Extract only verifiable facts: education, internships, projects, skills, languages, awards, publications, contact details, names, market-specific phone/city, photo path, and work authorization notes.
-3. Analyze the JD or confirmed role direction. Identify the target title, role family, required and preferred skills, graduate eligibility, domain keywords, and truthful supporting evidence.
-4. Read `references/role-profiles.md` and select the closest positioning. Combine profiles only when the target is clearly hybrid.
-5. Tailor and order the evidence. Move the most relevant education, experience, and projects upward; use JD language only where it truthfully matches the candidate's background.
-6. Draft the requested language version and run the truth, content, market, and layout checks below.
-7. Export only the requested format or formats, render each final artifact, and iterate until the one-page and visual QA requirements pass.
-
-## Truth and Positioning
-
-- Preserve facts from the user's latest resume and confirmed candidate profile.
-- Keep junior/graduate framing when appropriate. Do not overclaim seniority, domain expertise, technical proficiency, ownership, or regulated responsibilities.
-- Never invent employers, degrees, awards, publications, certifications, languages, tools, production ownership, domain experience, sales targets, work authorization, or professional responsibilities.
-- Use cautious proficiency wording such as `basic`, `working knowledge`, `exposure to`, or `currently building` when the candidate has not performed the work professionally.
-- Omit `Professional Summary` by default unless the user asks for it.
-- Omit GPA by default; show it only when the user asks, the application requires it, or it clearly strengthens the target application.
-- Omit standalone `Research`, `Awards`, or combined research/awards sections by default unless the JD strongly benefits from them or the user asks.
-- Mark missing skills as a learning focus only when helpful.
-
-## Content and Metrics
-
-- Use action/result bullets rather than duty lists. Treat every selected internship or work entry as legitimate professional experience; avoid weak bullets that only say `participated`, `helped`, or `supported` without scope, contribution, and outcome.
-- Explain each core item as context/problem -> candidate contribution -> technical or process choice -> quantified result or verification.
-- Add quantified achievements to selected experience and project bullets. Prioritize efficiency gain, yield/quality improvement, latency reduction, concurrency/throughput increase, defect/rework reduction, cycle-time reduction, manual-step reduction, reporting speed, processing volume, stability, and test/verification coverage.
-- Use `action + metric baseline/change + technical/process lever + business or engineering result` as the preferred structure.
-- When exact metrics are unavailable but measurable improvement is defensible, use conservative ranges or proxies such as `approximately`, `estimated`, `targeted`, `supported`, or a user-confirmed range; include uncertain estimates in interview risks.
-- Tie every metric to a real lever in the user's evidence, such as caching, asynchronous processing, database/index optimization, workflow automation, defect analysis, troubleshooting, reporting, API/frontend integration, or device testing. Do not invent revenue, users, ROI, production deployment, profitability, guaranteed model accuracy, or senior responsibility.
-- Use scope evidence such as duration, modules, tools, workflows, output formats, stakeholders, testing, deployment involvement, or course scope only to support an outcome rather than replace it.
-- For each selected core project, include at least two outcome-style metrics or before/after improvements across the entry. Audit whether the project explains scale, tools, outputs, verification, and relevance to the JD.
-- Translate technical work into business, data, system, quality, process, education, or client-facing impact as appropriate.
-
-## Content Density
-
-- Keep the resume substantial but concise: no long paragraphs, exhaustive implementation inventories, overly thin generic bullets, or excessive sub-bullets.
-- Use about 2 strong quantified bullets for each core work experience; use 2-3 for Chinese resumes and 3 when the experience is central to the JD or the page needs relevant content.
-- Use 3-4 strong bullets for each core project. Use 4 for the strongest JD-relevant project and 3 for other selected projects.
-- Include 2-3 substantial experience entries and 1-2 substantial projects by default for Chinese resumes when relevant evidence exists.
-- Use 0-1 bullets or omit lower-priority projects when needed to preserve one polished page.
-- For Chinese resumes, prefer complete sentences with context, action, tools/scope, and result. Avoid generic fragments without concrete workflow, output, or verification.
-- When a Chinese page is sparse, add evidence in this order: top JD-matched experience detail, quantified workflow/tool scope, core project implementation, project verification/output, then selected education/course evidence.
-
-## Language and Market Rules
-
-Treat language as the writing and typography choice; treat target market as the contact, location, authorization, photo, and local convention choice. Never hardcode a candidate's identity or infer market details from language alone.
-
-- For Chinese resumes, use the candidate's confirmed Chinese name, market-appropriate phone number, and target city. Include a top-right photo only when the user supplies one and the confirmed market or application convention calls for it; otherwise use a photo-free header.
-- For English or Hong Kong ATS-style resumes, use the candidate's confirmed English name and market-specific contact details. Keep the resume photo-free by default and show immigration or work-authorization notes only when the user confirms they are accurate and relevant.
-- For a non-Hong Kong English resume, do not automatically use Hong Kong contact or authorization conventions.
-- For a non-Mainland Chinese resume, use the target market's city, phone, authorization, and photo convention.
-- Keep English and Hong Kong ATS-style resumes fully black, including headings and rules.
-- For Chinese resumes only, optionally use restrained business-blue (`#1F4E79`) section headings; keep body text, bullets, dates, contact details, and URLs black.
-- Set Chinese text in Songti/宋体 style, preferring `Songti SC`, then `SimSun`, then a Songti-like fallback. Set English letters and numbers in Times New Roman or a Times-compatible fallback such as TeX Gyre Termes.
-- Keep section headings visibly heavier than company/project titles and body text; keep detail bullets regular weight.
-
-## ATS and Section Rules
-
-- Use a plain single-column structure with standard section labels. Avoid icons, DOB, full residential address, and complex tables unless the user explicitly asks.
-- Keep skills and languages together near the bottom, after work experience and projects.
-- Keep skills focused on applied technologies; omit low-signal component lists unless the JD specifically requires them and the candidate can defend their use.
-- Use consistent dates and role titles.
-- Put GitHub or portfolio links beside the directly corresponding project rather than in the header.
-
-## Output Format Routing
-
-Ask for the output format when it is not already specified. Do not assume PDF.
-
-- **Text/Markdown:** Produce the tailored content and match analysis without creating document files.
-- **PDF:** Generate `.tex` from `assets/resume-template.tex`, compile with `latexmk -xelatex -interaction=nonstopmode -halt-on-error`, and deliver both `.tex` and `.pdf`. Do not fall back to `pdflatex` unless explicitly requested or XeLaTeX is unavailable and the source is ASCII-only.
-- **Word:** Generate a genuinely editable `.docx` using an available Word/document workflow. Use native headings, paragraphs, bullets, links, and image placement rather than a page screenshot. Render the DOCX to page images or PDF, inspect it visually, and revise until it passes the same one-page rules as the PDF.
-- **Word + PDF:** Finalize one canonical resume draft, then generate `.docx`, `.tex`, and `.pdf`. Verify that names, dates, headings, bullets, metrics, links, and section order match across formats while allowing small format-specific spacing adjustments.
-- Put final artifacts in the active workspace `outputs/` directory when available. Use stable filenames containing the target company or role.
-- If a required renderer or compiler is unavailable, still provide the source artifact that can be produced and state exactly which verification step could not be completed.
-
-## One-Page Layout and QA
-
-Treat one balanced page as the default for every final Word or PDF resume. Use two pages only when the user explicitly requests it or the evidence is genuinely too dense.
-
-- Render every final artifact. Do not judge page balance from source text alone.
-- Target roughly 85-95% visual page fill for Chinese resumes and avoid obvious lower-page whitespace in either language.
-- If the page is sparse, restore or expand high-value evidence before enlarging spacing. Then tune body size, line height, margins, section spacing, bullet spacing, and header spacing.
-- If the content spills, trim lower-priority details first, then tighten layout moderately. Do not use unreadably small text, cramped line spacing, or unsafe margins.
-- For LaTeX, use `\resumeBodySize`, `\resumeLineSpread`, `\resumeSectionBefore`, `\resumeSectionAfter`, `\resumeItemSep`, `\resumeNameContactGap`, `\resumeHeaderAfter`, and page margins as the primary controls.
-- Reserve header width when a user-provided photo is included. Keep a clear gap between the name, contact line, photo/header area, and first section; prevent distortion or collision.
-- Verify page count, visual balance, typographic hierarchy, text extraction, ATS-readable reading order, working project links, and the absence of overlap, clipping, broken glyphs, or awkward whitespace.
-- When producing both Word and PDF, compare the final rendered files for content consistency and acceptable page fill in both formats.
-
-## JD Matching Heuristics
-
-Use the strongest truthful evidence from the user's profile:
-
-- Requirements analysis, workflow, UAT, and documentation -> business analyst or implementation roles.
-- Client communication, stakeholder support, troubleshooting, and follow-up -> support, onboarding, operations, or client-facing roles.
-- Backend systems, APIs, databases, caching, queues, testing, and deployment -> software, platform, application support, or banking technology roles.
-- Network, cloud, infrastructure, incident handling, and service stability -> IT support, ICT, network, or production support roles.
-- Data cleaning, SQL, scripting, reporting, visualization, and domain analysis -> data analyst or financial data roles.
-- AI model integration, prototype development, research, and emerging technology -> AI innovation or digital transformation roles.
-- Manufacturing, defect analysis, process mapping, quality, yield, and cross-functional coordination -> process, quality, manufacturing, or operational data roles.
-- Teaching, mentoring, UI/UX, games, XR, or interactive prototypes -> EdTech, game/software, or interactive technology roles.
-
-## Deliverables
-
-For each JD or confirmed role direction, produce only what the requested mode needs:
-
-1. A brief match analysis covering the best-fit role family, top matched keywords, missing or weak requirements, and recommended positioning.
-2. A tailored resume draft in the confirmed language.
-3. A short interview-risk list covering claims the user must be ready to explain.
-4. The confirmed Word, PDF, Word + PDF, or text deliverable.
-
-When the user mainly requests final files, keep the chat response concise and focus on artifact paths and verification results.
-
-## References
-
-- Prefer `references/candidate-profile.local.md` for private candidate data; use `references/candidate-profile.md` only as the public schema.
-- Read `references/role-profiles.md` after classifying the JD or role direction.
+- 分别确认语言和目标地区，采用本人提供的姓名、电话、邮箱、城市与有效工作许可信息。默认单栏，一页为宜，按需使用两页。保持简明的标准标题、统一日期和清晰的文字层级。
+- 中文采用 [中文模板](assets/resume-zh.tex)。内地岗位适合使用照片且用户提供本次照片时，在工作副本中启用 `\portraittrue`，将 `\photoFile` 指向本次照片，并检查右上角预留空间。其余情况使用 `\portraitfalse`。
+- 英文采用 [英文模板](assets/resume-template.tex)。英文与香港 ATS 版本默认黑色无照片。按当地招聘要求处理联系方式和工作许可。
+- 按用户指定的格式交付。文本或 Markdown 直接给出草稿。Word 使用可编辑的原生标题、段落、列表和链接。需要两种语言或多种格式时，复核各版本的姓名、职称、日期、指标和链接。
+- 请求 PDF 或 LaTeX 时，在独立工作目录中复制模板，替换所有占位内容、链接和元数据，转义用户文本中的 LaTeX 特殊字符。用 `latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex` 编译。交付 .tex 和 .pdf，若含照片则一并交付相对路径资源。按岗位和语言命名，保存到当前工作区的 outputs/。
+- 检查日志、页数、可提取文字、阅读顺序和链接。渲染 Word 和 PDF，核对断行、对齐、缺字、照片及留白。先精简重复内容，再调间距和页边距。工具缺失时交付可用的稿件并说明未完成的检查。
+- 按需返回匹配点、缺口、面试准备和成稿。只要文件时简明交付，列出仍需确认的关键事实。未确认信息与投递正文分开。

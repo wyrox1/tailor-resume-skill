@@ -10,7 +10,7 @@ A privacy-conscious Codex skill for creating truthful, ATS-friendly Chinese and 
 
 ### 核心能力
 
-- 首次使用时集中确认中文/英文、求职地区、Word/PDF、资料来源和目标 JD。
+- 根据已提供的信息确认语言、求职地区、输出格式、资料来源和目标岗位。
 - 根据 JD 选择和重排教育、经历、项目、技能与语言。
 - 使用成果导向 bullet，优先呈现效率、质量、延迟、吞吐、缺陷、周期和自动化指标。
 - 支持中文、英文、中英各一份，以及 Word、PDF、Word + PDF 或 Markdown 草稿。
@@ -27,21 +27,11 @@ git clone https://github.com/wyrox1/tailor-resume-skill.git "${CODEX_HOME:-$HOME
 
 ### 首次使用
 
-公开仓库中的 `references/candidate-profile.md` 只是空白模板。请创建本地资料文件：
-
-```bash
-cp references/candidate-profile.md references/candidate-profile.local.md
-```
-
-填写 `candidate-profile.local.md`，或在首次调用时上传旧简历。该本地文件已被 `.gitignore` 排除，不应提交到公开仓库。
-
-调用示例：
+直接提供旧简历、当次补充的信息或指定的外部档案。使用 Obsidian 时，请指定笔记库和笔记路径。Skill 通过已启用的 Obsidian CLI 读取该笔记。将档案、原始照片和生成文件保存在 Skill 目录之外。
 
 ```text
-Use $tailor-resume to tailor my resume for this JD.
+用 $tailor-resume 根据这份 JD 定制一页中文 PDF。资料取自我指定的 Obsidian 笔记。
 ```
-
-skill 会先询问尚未确认的信息，不会重复追问用户已经说明的内容。
 
 ### 隐私原则
 
@@ -60,9 +50,10 @@ tailor-resume-skill/
 ├── agents/
 │   └── openai.yaml
 ├── assets/
-│   └── resume-template.tex
+│   ├── resume-template.tex
+│   └── resume-zh.tex
 └── references/
-    ├── candidate-profile.md
+    ├── quantification.md
     └── role-profiles.md
 ```
 
@@ -96,21 +87,11 @@ Restart Codex or begin a new task so the skill can be rediscovered.
 
 ### First Use
 
-`references/candidate-profile.md` is an empty public template. Create a local profile before adding personal data:
-
-```bash
-cp references/candidate-profile.md references/candidate-profile.local.md
-```
-
-Populate `candidate-profile.local.md`, or upload an existing resume during onboarding. The local profile is excluded by `.gitignore` and must not be committed to the public repository.
-
-Example invocation:
+Supply a resume, information in the conversation, or an external profile. To use Obsidian, specify the vault and note path for the Obsidian CLI. Keep private notes, photos, and generated files outside the skill directory.
 
 ```text
-Use $tailor-resume to tailor my resume for this JD.
+Use $tailor-resume to tailor my attached resume to this JD and create a one-page PDF.
 ```
-
-The skill asks only for missing information and does not repeat questions the user has already answered.
 
 ### Privacy Model
 
@@ -129,9 +110,10 @@ tailor-resume-skill/
 ├── agents/
 │   └── openai.yaml
 ├── assets/
-│   └── resume-template.tex
+│   ├── resume-template.tex
+│   └── resume-zh.tex
 └── references/
-    ├── candidate-profile.md
+    ├── quantification.md
     └── role-profiles.md
 ```
 
